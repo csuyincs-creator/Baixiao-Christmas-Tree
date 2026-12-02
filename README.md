@@ -6,7 +6,7 @@ A cinematic, gesture-controlled Christmas tree suspended in a living galaxy.
 Turn it with a swipe of your hand, point at the glowing ornaments and gifts,
 pinch to open them, and discover the stories hidden inside.
 
-![concept](reference/concept.webp)
+![Starfall running in the browser — screenshot](docs/hero.jpg)
 
 ## Original design brief
 

@@ -6,7 +6,7 @@
 挥手让它转动，用手指点亮发光的挂饰和礼物，捏合打开它们，
 发现藏在里面的故事。
 
-![concept](reference/concept.webp)
+![在浏览器中运行的 Starfall 实机截图](docs/hero.jpg)
 
 ## 原始设计提示词
 
