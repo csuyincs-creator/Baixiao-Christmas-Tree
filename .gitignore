@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Film capture pipeline and media (not part of this repository).
+# film/lines.json is the narration script imported by the in-app ?film renderer.
+film/**
+!film/lines.json

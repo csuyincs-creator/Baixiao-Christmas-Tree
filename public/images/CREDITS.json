@@ -1,0 +1,92 @@
+{
+ "christmas-tree-cluster": {
+  "source": "https://commons.wikimedia.org/wiki/File:NGC_2264_and_the_Christmas_Tree_cluster*_(eso0848a).jpg",
+  "artist": "ESO",
+  "license": "CC BY 4.0",
+  "size": [
+   1573,
+   1800
+  ]
+ },
+ "earthrise": {
+  "source": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+  "artist": "NASA/Bill Anders",
+  "license": "Public domain",
+  "size": [
+   1800,
+   1800
+  ]
+ },
+ "geminids": {
+  "source": "https://commons.wikimedia.org/wiki/File:Geminids_Over_Kitt_Peak_National_Observatory_(iotw2352a).jpg",
+  "artist": "KPNO/NOIRLab/NSF/AURA/R. Sparks (NSF\u2019s NOIRLab)",
+  "license": "CC BY 4.0",
+  "size": [
+   1800,
+   1200
+  ]
+ },
+ "giotto-adoration": {
+  "source": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-18-_-_Adoration_of_the_Magi.jpg",
+  "artist": "Giotto",
+  "license": "Public domain",
+  "size": [
+   711,
+   718
+  ]
+ },
+ "lauscha-glass": {
+  "source": "https://commons.wikimedia.org/wiki/File:Blowing_Glass_ornament_fabrication_Lauscha.jpg",
+  "artist": "Krebs Glas Lauscha",
+  "license": "CC BY 3.0",
+  "size": [
+   1800,
+   1200
+  ]
+ },
+ "bentley-snowflakes": {
+  "source": "https://commons.wikimedia.org/wiki/File:SnowflakesWilsonBentley.jpg",
+  "artist": "Wilson Bentley",
+  "license": "Public domain",
+  "size": [
+   1124,
+   1437
+  ]
+ },
+ "windsor-tree-1848": {
+  "source": "https://commons.wikimedia.org/wiki/File:The_Christmas_Tree_at_Windsor_Castle,_by_J._L._Williams_-_ILN_1848_(cropped).jpg",
+  "artist": "Joseph Lionel Williams",
+  "license": "Public domain",
+  "size": [
+   1293,
+   1600
+  ]
+ },
+ "aurora-lyngen": {
+  "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight,_2012_March.jpg",
+  "artist": "Ximonic (Simo R\u00e4s\u00e4nen)",
+  "license": "CC BY-SA 3.0",
+  "size": [
+   1800,
+   495
+  ]
+ },
+ "christmas-truce": {
+  "source": "https://commons.wikimedia.org/wiki/File:Christmas_Truce_by_Frederic_Villiers.jpg",
+  "artist": "Frederic Villiers (1851\u20131922)",
+  "license": "Public domain",
+  "size": [
+   958,
+   1106
+  ]
+ },
+ "stille-nacht-autograph": {
+  "source": "https://commons.wikimedia.org/wiki/File:Autograph_Mohr_Stille_Nacht.jpg",
+  "artist": "Joseph Mohr; Franz Xaver Gruber",
+  "license": "Public domain",
+  "size": [
+   1800,
+   1338
+  ]
+ }
+}

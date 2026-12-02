@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Starfall — An Interactive Christmas Tree</title>
+  <meta name="theme-color" content="#02040b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e8c27a' d='M16 1l2.6 11.4L30 16l-11.4 2.6L16 30l-2.6-11.4L2 16l11.4-3.6z'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="stage"></div>
+  <canvas id="cursor-layer"></canvas>
+
+  <!-- Opening title -->
+  <div id="title" aria-hidden="true">
+    <div class="title__word" data-i18n="title.word">Starfall</div>
+    <div class="title__rule"></div>
+    <div class="title__sub" data-i18n="title.sub">a Christmas tree suspended in a living galaxy</div>
+  </div>
+
+  <!-- Finale greeting -->
+  <div id="greeting" aria-hidden="true">
+    <div class="greeting__small" data-i18n="greet.small">and to all, a</div>
+    <div class="greeting__big" data-i18n="greet.big">Merry Christmas</div>
+  </div>
+
+  <!-- Gesture hint line -->
+  <div id="hint" class="hud-fade">
+    <span class="hint__item" data-k="rotate"><i class="g g-swipe"></i><span data-i18n="hint.rotate">Swipe an open hand to turn</span></span>
+    <span class="hint__dot"></span>
+    <span class="hint__item" data-k="point"><i class="g g-point"></i><span data-i18n="hint.point">Point to explore</span></span>
+    <span class="hint__dot"></span>
+    <span class="hint__item" data-k="select"><i class="g g-pinch"></i><span data-i18n="hint.select">Pinch or hold to open</span></span>
+  </div>
+
+  <!-- Live mode indicator -->
+  <div id="status" class="hud-fade">
+    <span class="status__lamp"></span><span class="status__text">Starting…</span>
+  </div>
+
+  <!-- Progress ring for held two-hand gesture -->
+  <div id="hold-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" /></svg><span data-i18n="hold">Hold for the finale</span></div>
+
+  <!-- Discreet controls -->
+  <div id="controls" class="hud-fade">
+    <button data-act="camera" title="Show hand-tracking preview (V)" aria-label="Toggle camera preview">
+      <svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v12H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+    </button>
+    <button data-act="finale" title="Finale (F)" aria-label="Play finale">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.8H21l-5.5 4 2.1 6.7L12 15.4l-5.6 4.1 2.1-6.7L3 8.8h6.8z" /></svg>
+    </button>
+    <button data-act="help" title="Gestures (H)" aria-label="Show gesture guide">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01" /></svg>
+    </button>
+    <button data-act="lang" class="lang-btn" title="中文 / English (L)" aria-label="Switch language"><span>EN</span></button>
+    <button data-act="fullscreen" title="Fullscreen (Enter)" aria-label="Toggle fullscreen">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+    </button>
+  </div>
+
+  <!-- Gesture guide -->
+  <div id="guide" aria-hidden="true">
+    <div class="guide__inner">
+      <div class="guide__kicker" data-i18n="guide.kicker">The language of the tree</div>
+      <ul>
+        <li><b data-i18n="guide.swipe.b">Swipe</b><span data-i18n="guide.swipe.s">an open hand left or right to turn the tree. Flick faster to spin it.</span></li>
+        <li><b data-i18n="guide.point.b">Point</b><span data-i18n="guide.point.s">with your index finger — a small light follows it across the branches.</span></li>
+        <li><b data-i18n="guide.pinch.b">Pinch</b><span data-i18n="guide.pinch.s">thumb to index, or keep pointing for a moment, to open a glowing ornament or gift.</span></li>
+        <li><b data-i18n="guide.fist.b">Fist</b><span data-i18n="guide.fist.s">closes a card. While exploring, it gently holds the tree still.</span></li>
+        <li><b data-i18n="guide.two.b">Two open hands</b><span data-i18n="guide.two.s">apart or together to move closer or step back.</span></li>
+        <li><b data-i18n="guide.flick.b">Flick upward</b><span data-i18n="guide.flick.s">to wake the star at the summit.</span></li>
+        <li><b data-i18n="guide.raise.b">Raise both hands</b><span data-i18n="guide.raise.s">high and hold — for the finale.</span></li>
+      </ul>
+      <div class="guide__mouse" data-i18n="guide.mouse">Mouse &amp; touch: drag to turn · click to open · scroll or pinch to zoom · double-click the star · F for the finale</div>
+    </div>
+  </div>
+
+  <!-- Camera preview (hidden by default) -->
+  <div id="preview"><video id="webcam" playsinline muted></video><canvas id="preview-overlay"></canvas></div>
+
+  <!-- Content card -->
+  <div id="card-layer" aria-hidden="true">
+    <article id="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+      <figure class="card__figure">
+        <img class="card__img" alt="" />
+        <figcaption class="card__credit"></figcaption>
+      </figure>
+      <div class="card__right">
+      <div class="card__body">
+        <header class="card__head">
+          <div class="card__kicker"></div>
+          <h1 class="card__title" id="card-title"></h1>
+          <p class="card__deck"></p>
+          <dl class="card__facts"></dl>
+        </header>
+        <div class="card__text"></div>
+      </div>
+      <footer class="card__foot">
+        <span class="card__hint"><i class="g g-fist"></i><span data-i18n="card.hint">Close your hand — or swipe — to return to the tree</span></span>
+        <button class="card__close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </footer>
+      </div>
+    </article>
+  </div>
+
+  <noscript>Starfall needs JavaScript and WebGL.</noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
