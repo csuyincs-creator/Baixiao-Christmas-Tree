@@ -3,6 +3,10 @@ dist/
 .DS_Store
 *.log
 
+# Local ZCode Sites deployment files
+.zcode-site/
+.zcode-site.json
+
 # Film capture pipeline and media (not part of this repository).
 # film/lines.json is the narration script imported by the in-app ?film renderer.
 film/**
